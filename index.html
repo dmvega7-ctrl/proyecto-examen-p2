@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07131d">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Explora leyendas, mitos e historias tradicionales de Ecuador y del mundo en un atlas cultural interactivo de la ESPE.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://glistening-sable-51713b.netlify.app/">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:site_name" content="Historias del Mundo · ESPE">
+  <meta property="og:title" content="Historias del Mundo | Atlas cultural ESPE">
+  <meta property="og:description" content="Un atlas cultural interactivo para descubrir relatos, mitos y leyendas de todo el mundo.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Historias del Mundo | Atlas cultural ESPE</title>
+  <link rel="canonical" href="https://glistening-sable-51713b.netlify.app/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Historias del mundo, inicio">
+        <span class="brand-mark">H<span>·</span>M</span>
+        <span class="brand-copy"><strong>HISTORIAS DEL MUNDO</strong><small>ESPE <i> / </i> ATLAS CULTURAL</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="active" href="#inicio">Explorar</a><a href="#biblioteca">Historias</a><a href="#atlas">Atlas cultural</a><a href="#inscripcion">Inscripción</a>
+      </nav>
+      <div class="top-actions"><span class="live-dot"></span><span class="live-label">ATLAS EN VIVO</span><a class="login-trigger" href="#inscripcion">Inscribirme</a><button class="icon-button" id="aboutBtn" aria-label="Acerca del proyecto">ⓘ</button></div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero-head">
+        <div><div class="eyebrow"><span>✳</span> MEMORIA VIVA DEL PLANETA</div><h1>El mundo está hecho<br>de <em>historias.</em></h1></div>
+        <p>Viaja por culturas, mitos y memorias.<br>Encuentra el relato que conecta cada lugar.</p>
+      </section>
+
+      <section class="explorer" aria-label="Globo cultural interactivo">
+        <div class="globe-stage" id="globeStage">
+          <div class="stage-grid"></div><div id="globeViz" aria-label="Globo 3D interactivo"></div>
+          <div class="globe-fallback" id="globeFallback" aria-label="Globo giratorio de respaldo con relatos"><div class="fallback-world"></div></div>
+          <div class="stage-vignette"></div>
+          <div class="stage-topline"><span class="coordinates">◎ <span id="coordReadout">PLANETA TIERRA</span></span><span class="data-source"><i></i> <span id="mapStoryCount">18</span> RELATOS CARTOGRAFIADOS</span></div>
+          <div class="stage-caption"><span class="caption-rule"></span><div><small>UN ATLAS, MUCHAS VOCES</small><p>Historias que viven <em>en cada rincón.</em></p></div></div>
+          <div class="globe-controls"><button id="homeGlobe" title="Restablecer vista">⌂</button><button id="zoomIn" title="Acercar">＋</button><button id="zoomOut" title="Alejar">−</button><span class="control-divider"></span><span>ARRASTRA PARA EXPLORAR</span></div>
+          <div class="legend"><button class="legend-item" id="countryLegend"><i class="legend-dot country"></i>Continente / país · clic</button><button class="legend-item" data-category="Leyenda"><i class="legend-dot myth"></i>Leyenda</button><button class="legend-item" data-category="Mito"><i class="legend-dot myth"></i>Mito</button><button class="legend-item" data-category="Historia histórica"><i class="legend-dot history"></i>Historia</button><button class="legend-item" data-category="Epopeya"><i class="legend-dot history"></i>Epopeya</button><button class="legend-item" data-category="Cuento popular"><i class="legend-dot tale"></i>Cuento popular</button></div>
+        </div>
+        <aside class="explore-panel">
+          <div class="panel-heading"><div><span class="eyebrow">EXPLORADOR CULTURAL</span><h2>¿A dónde viajamos?</h2></div><button class="compass" id="centerGlobe" type="button" aria-label="Centrar el globo">✳</button></div>
+          <label class="search-box"><button id="focusSearch" type="button" aria-label="Buscar historias">⌕</button><input id="searchInput" type="search" placeholder="Busca una historia, lugar o cultura…" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <div class="filter-row"><label class="select-wrap"><span>REGIÓN</span><select id="continentFilter"><option value="">Todos los continentes</option></select></label><label class="select-wrap"><span>RELATO</span><select id="categoryFilter"><option value="">Todas las categorías</option></select></label></div>
+          <div class="filter-row filter-row-country"><label class="select-wrap"><span>PAÍS O REGIÓN</span><select id="countryFilter"><option value="">Todos los lugares</option></select></label></div>
+          <div class="results-head"><span>RELATOS PARA DESCUBRIR</span><span class="result-count" id="resultCount">18</span></div>
+          <div class="story-list" id="storyList" role="listbox" aria-label="Relatos"></div>
+          <button class="all-stories" id="allStories">VER TODAS LAS HISTORIAS <span>↗</span></button>
+        </aside>
+      </section>
+
+      <section class="registration-section" id="inscripcion" aria-labelledby="registrationTitle">
+        <div class="registration-heading"><span class="eyebrow">COMUNIDAD DEL ATLAS</span><h2 id="registrationTitle">Inscríbete para explorar.</h2><p>Escribe tus nombres y apellidos para aparecer en la lista de personas inscritas.</p></div>
+        <div class="registration-layout">
+          <form id="enrollmentForm" class="registration-form">
+            <label class="auth-label">Nombres<input id="givenNames" name="givenNames" autocomplete="given-name" maxlength="80" placeholder="Tus nombres" required></label>
+            <label class="auth-label">Apellidos<input id="familyNames" name="familyNames" autocomplete="family-name" maxlength="80" placeholder="Tus apellidos" required></label>
+            <button class="auth-submit" type="submit">Guardar inscripción</button>
+            <p class="auth-feedback" id="registrationFeedback" role="status" aria-live="polite"></p>
+            <p class="registration-privacy">La lista se guarda solo en este navegador y dispositivo. No se envía a un servidor.</p>
+          </form>
+          <div class="registration-roster"><div class="roster-heading"><h3>Personas inscritas</h3><span id="registrationCount">0</span></div><p id="emptyRegistrations" class="roster-empty">Aún no hay inscripciones guardadas en este navegador.</p><ul id="registrantList" aria-live="polite"></ul></div>
+        </div>
+      </section>
+
+      <section class="insight-strip" id="atlas">
+        <div class="insight-intro"><span class="eyebrow">UN MUNDO DE VOCES</span><h2>La memoria no<br>tiene fronteras.</h2><p>Un mapa vivo de relatos compartidos, transmitidos y recordados.</p></div>
+        <div class="stat-card" data-stat-action="stories" role="button" tabindex="0" aria-label="Mostrar todas las historias"><span class="stat-symbol">◉</span><strong id="statStories">18</strong><small>HISTORIAS</small><div class="stat-foot">En el archivo <span>↗</span></div></div>
+        <div class="stat-card" data-stat-action="countries" role="button" tabindex="0" aria-label="Filtrar por país o región"><span class="stat-symbol gold">⌖</span><strong id="statCountries">18</strong><small>PAÍSES Y REGIONES</small><div class="stat-foot">En cinco continentes <span>↗</span></div></div>
+        <div class="stat-card" data-stat-action="cultures" role="button" tabindex="0" aria-label="Buscar historias por cultura"><span class="stat-symbol coral">✳</span><strong id="statCultures">—</strong><small>CULTURAS</small><div class="stat-foot">Tradiciones nombradas <span>↗</span></div></div>
+        <div class="stat-card" data-stat-action="languages" role="button" tabindex="0" aria-label="Buscar historias por idioma"><span class="stat-symbol blue">◷</span><strong id="statLanguages">—</strong><small>IDIOMAS DE ORIGEN</small><div class="stat-foot">Voces del mundo <span>↗</span></div></div>
+      </section>
+
+      <section class="library" id="biblioteca"><div class="library-title"><div><span class="eyebrow">DEL ARCHIVO AL ATLAS</span><h2>Una historia abre un mundo.</h2></div><span class="library-note">SELECCIONA UN RELATO PARA CONOCERLO <span>↓</span></span></div><div class="feature-grid" id="featureGrid"></div></section>
+      <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">H<span>·</span>M</span><span class="brand-copy"><strong>HISTORIAS DEL MUNDO</strong><small>ESPE <i> / </i> ATLAS CULTURAL</small></span></a><span>Un proyecto para explorar y compartir la memoria cultural del planeta.</span><span class="footer-year">ESPE · ECUADOR</span></footer>
+    </main>
+  </div>
+
+  <div class="story-overlay" id="storyOverlay" aria-hidden="true"><button class="overlay-scrim" data-close></button><aside class="story-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"><div class="drawer-top"><span class="eyebrow">ARCHIVO CULTURAL <b>·</b> <span id="drawerIndex">001</span></span><button class="close-drawer" data-close aria-label="Cerrar">×</button></div><div class="drawer-scroll"><div class="drawer-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-star">✳</span><span id="drawerContinent">AMÉRICA</span></div><div class="drawer-meta"><span class="category-pill" id="drawerCategory"></span><span id="drawerEpoch"></span></div><h2 id="drawerTitle"></h2><p class="drawer-place" id="drawerPlace"></p><div class="detail-section"><span class="eyebrow">RESUMEN</span><p class="drawer-summary" id="drawerSummary"></p></div><div class="docx-sections"><div class="detail-section"><span class="eyebrow">CONTEXTO Y ORIGEN</span><p id="drawerDocOrigin"></p></div><div class="detail-section"><span class="eyebrow">DESARROLLO NARRATIVO</span><p id="drawerDocNarrative"></p></div><div class="detail-section"><span class="eyebrow">SIGNIFICADO CULTURAL</span><p id="drawerDocMeaning"></p></div></div><div class="drawer-divider"></div><div class="detail-section full-story"><span class="eyebrow">EL RELATO COMPLETO</span><p id="drawerFull"></p></div><div class="detail-grid" id="drawerDetails"></div><div class="drawer-note">Las coordenadas son aproximadas y representan la ciudad o región indicada en el archivo.</div></div><div class="drawer-bottom"><button id="prevStory">← ANTERIOR</button><button id="nextStory">SIGUIENTE →</button></div></aside></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="historias-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

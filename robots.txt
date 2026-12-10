@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://glistening-sable-51713b.netlify.app/sitemap.xml
